@@ -1,0 +1,26 @@
+name: METAL TYTANS CI
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm run build:api
+      - run: npm run build:web
+      - name: Validate PWA metadata and service worker
+        run: |
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('www/manifest.webmanifest','utf8')); if(!m.name || !m.start_url || !m.icons?.length) process.exit(1)"
+          test -s www/Metal_Tytans_Index.html
+          test -s www/sw.js
+          grep -q 'navigator.serviceWorker.register' www/Metal_Tytans_Index.html
