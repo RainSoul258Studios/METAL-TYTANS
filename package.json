@@ -1,0 +1,13 @@
+{
+  "name": "metal-tytans-game",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Heavy Metal band management tycoon with PWA and optional ZBD Lightning rewards",
+  "workspaces": ["backend"],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace backend",
+    "build:api": "npm run build --workspace backend",
+    "start:api": "npm run start:prod --workspace backend"
+  },
+  "engines": { "node": ">=20.11.0", "npm": ">=10.0.0" }
+}
