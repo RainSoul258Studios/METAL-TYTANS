@@ -1,0 +1,17 @@
+{
+  "id": "./Metal_Tytans_Index.html",
+  "name": "METAL TYTANS GAME",
+  "short_name": "METAL TYTANS",
+  "description": "Gestiona tu banda de Heavy Metal y conquista los escenarios.",
+  "lang": "es",
+  "start_url": "./Metal_Tytans_Index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07070a",
+  "theme_color": "#07121c",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

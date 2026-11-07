@@ -178,6 +178,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-famil
 .member .btn.small{white-space:nowrap;letter-spacing:.04em}
 
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#07121c">
 </head>
 <body>
 
@@ -1061,6 +1063,11 @@ $('#wSend').onclick = async () => {
 
 boot();
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>

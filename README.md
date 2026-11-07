@@ -62,7 +62,27 @@ tests/                     Automated tests
 
 ## Local development
 
-The application scaffold is not yet committed. Review the technical plans in [docs/](docs/). A safe `.env.example` will be added with the first executable application scaffold. Real `.env` files and credentials must never be committed.
+Requirements: Node.js 20.11+ and npm 10+.
+
+```bash
+npm install
+cp .env.example .env
+npm run dev:api
+```
+
+The API health endpoint is available at `http://localhost:3000/api/health`; integration status is at `/api/health/integrations`. Start PostgreSQL with `docker compose up -d db` when database-backed modules are introduced.
+
+Build the static PWA bundle with:
+
+```bash
+npm run build:web
+```
+
+This copies the existing HTML game and its PWA assets into `www/`. See [Windows, PWA and Android release](docs/ANDROID-WINDOWS-RELEASE.md) for installation and Capacitor steps.
+
+The ZBD adapter in this branch is sandbox-only and is deliberately not exposed as a public payout endpoint. Authentication, a persistent ledger, anti-cheat validation and reconciliation are required before transfers can be enabled. See [ZBD implementation status](docs/ZBD-IMPLEMENTATION-STATUS.md).
+
+Real `.env` files, API keys, Android keystores and signing passwords must never be committed.
 
 ## License
 

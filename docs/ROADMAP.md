@@ -11,12 +11,13 @@ A task is Done only after implementation and verification.
 - [ ] Add issue templates, pull request template and CI checks.
 
 ## Phase 1 — Application scaffold
-- [ ] Select package manager and Node.js version.
-- [ ] Scaffold React + TypeScript PWA.
-- [ ] Scaffold NestJS API.
-- [ ] Add PostgreSQL and Docker Compose.
+- [x] Select npm workspaces and Node.js 20 baseline.
+- [ ] Scaffold React + TypeScript PWA (current client remains the existing standalone HTML game).
+- [x] Add initial NestJS API workspace and health endpoint.
+- [x] Add PostgreSQL Docker Compose service.
 - [ ] Configure Prisma and first reviewed migration.
-- [ ] Add linting, formatting and automated tests.
+- [x] Add initial GitHub Actions build and PWA metadata validation.
+- [ ] Add comprehensive unit, integration and end-to-end tests.
 
 ## Phase 2 — Identity
 - [ ] Configure Google Cloud OAuth client and exact callback URLs.
@@ -36,15 +37,16 @@ A task is Done only after implementation and verification.
 ## Phase 4 — Economy and ZBD
 - [ ] Finalize reward model and withdrawable balance rules.
 - [ ] Implement append-only ledger and reconciliation.
-- [ ] Verify ZBD API requirements and account eligibility.
-- [ ] Implement backend-only ZBD adapter.
-- [ ] Implement payout idempotency, limits and audit logs.
+- [ ] Verify all ZBD API requirements and account eligibility.
+- [x] Add a server-only ZBD sandbox adapter (not publicly callable).
+- [ ] Implement persistent payout ledger, idempotency, limits and audit logs.
 - [ ] Test failure, timeout, retry and duplicate scenarios.
 - [ ] Enable real payouts only after security and compliance review.
 
 ## Phase 5 — Clients and release
-- [ ] Complete installable PWA.
-- [ ] Decide Android packaging strategy and implement client.
+- [x] Add PWA manifest, service worker, offline fallback and HTML registration.
+- [x] Select Capacitor as the Android packaging strategy and add configuration.
+- [ ] Generate and test the native Android project on a workstation with Android SDK.
 - [ ] Add end-to-end tests.
 - [ ] Configure CI/CD and deployment environments.
 - [ ] Configure backups, monitoring and incident procedures.
