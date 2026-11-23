@@ -1,25 +1,68 @@
 name: METAL TYTANS CI
-on:
+
+"on":
   push:
-    branches: [main, "feat/**"]
+    branches:
+      - main
+      - "feat/**"
+      - "fix/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   validate:
+    name: Build and validate application
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build:api
-      - run: npm run build:web
-      - name: Validate PWA metadata and service worker
+
+      - name: Install workspace dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build NestJS API
+        run: npm run build:api
+
+      - name: Build standalone web/PWA assets
+        run: npm run build:web
+
+      - name: Validate PWA manifest and assets
         run: |
-          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('www/manifest.webmanifest','utf8')); if(!m.name || !m.start_url || !m.icons?.length) process.exit(1)"
+          node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('www/manifest.webmanifest','utf8')); if (!m.name || !m.start_url || !Array.isArray(m.icons) || !m.icons.length) throw new Error('Invalid PWA manifest');"
           test -s www/Metal_Tytans_Index.html
           test -s www/sw.js
+          test -s www/offline.html
+          test -s www/icon.svg
           grep -q 'navigator.serviceWorker.register' www/Metal_Tytans_Index.html
+
+      - name: Build backend container
+        run: docker build --file backend/Dockerfile --tag metal-tytans-api:ci .
+
+      - name: Smoke test backend health endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --rm --name metal-tytans-api-ci -p 3000:3000 \
+            -e NODE_ENV=test \
+            -e PORT=3000 \
+            -e ZBD_MODE=sandbox \
+            -e ZBD_REAL_PAYOUTS_ENABLED=false \
+            metal-tytans-api:ci
+          cleanup() { docker stop metal-tytans-api-ci >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:3000/api/health
+          curl --fail --silent http://127.0.0.1:3000/api/health/integrations
