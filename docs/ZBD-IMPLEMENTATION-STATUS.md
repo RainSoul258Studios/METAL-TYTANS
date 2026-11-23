@@ -31,3 +31,14 @@ Reference: https://docs.zbdpay.com/get-started/sandbox-project
 ## Configuration
 
 Set `ZBD_MODE=sandbox` and `ZBD_API_KEY` in an untracked local `.env`. Keep `ZBD_REAL_PAYOUTS_ENABLED=false`. Never put the key in frontend variables, Capacitor assets, Android resources, source maps or GitHub commits.
+
+
+## Standalone client safety state
+
+The current HTML standalone client runs a browser-local game profile and stores its progress in local storage. Its displayed sats are virtual game credits only; they have no monetary value and are not withdrawable.
+
+- Google sign-in is not simulated by decoding a token in the browser.
+- ZBD sign-in is unavailable in standalone mode.
+- Withdrawal controls remain disabled in the client.
+- The NestJS backend currently exposes health and integration-status endpoints only. It does not yet provide the authentication, persistent game/economy ledger or wallet endpoints expected by a connected client.
+- Do not describe the current build as earning or paying real Bitcoin. Any future payout implementation must be server-authoritative and pass the controls listed above.
