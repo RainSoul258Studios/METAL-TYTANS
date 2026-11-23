@@ -1021,15 +1021,13 @@ $('#edSave').onclick = async () => {
 // ====================== Cartera ======================
 function renderWallet() {
   $('#wBal').textContent = fmt(me.sats);
-  $('#wSandbox').textContent = !me.canWithdraw ? (me.provider === 'local' ? 'Modo independiente: los sats son créditos virtuales sin valor monetario. Los retiros están desactivados.' : 'Los retiros están desactivados en esta versión.')
-    : me.payouts === 'unconfigured' ? 'Retiros desactivados: falta ZBD_API_KEY en el servidor.'
-    : me.payouts === 'sandbox' ? 'SANDBOX: los retiros son simulados (solo desarrollo).'
-    : `Mínimo ${me.limits.min} sats · límite diario ${me.limits.daily} sats.`;
-  $('#wSend').disabled = !me.canWithdraw;
-  $('#wMax').disabled = !me.canWithdraw;
-  $('#wTarget').disabled = !me.canWithdraw;
-  $('#wAmount').disabled = !me.canWithdraw;
-  $('.tabs').style.display = me.canWithdraw ? '' : 'none';
+  $('#wSandbox').textContent = 'Los sats mostrados son créditos virtuales sin valor monetario. Los retiros están desactivados en esta versión.';
+  // Bloqueo explícito de interfaz: ninguna respuesta del cliente puede habilitar pagos.
+  $('#wSend').disabled = true;
+  $('#wMax').disabled = true;
+  $('#wTarget').disabled = true;
+  $('#wAmount').disabled = true;
+  $('.tabs').style.display = 'none';
   $('#wHist').innerHTML = me.withdrawals.length
     ? me.withdrawals.map(w => `<div class="hist"><span>${new Date(w.ts).toLocaleString('es-ES')} · ${esc(w.target)}</span><b>${fmt(w.amount)} sats · ${esc(w.status)}</b></div>`).join('')
     : '<small class="note">Sin retiros todavía</small>';
