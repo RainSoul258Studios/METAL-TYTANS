@@ -1,18 +1,24 @@
 name: Docker Image CI
 
-on:
+"on":
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-
   build:
-
+    name: Build backend image
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build the backend Docker image
+        run: docker build . --file backend/Dockerfile --tag metal-tytans-api:${{ github.sha }}
